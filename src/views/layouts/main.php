@@ -26,7 +26,6 @@ use yii\helpers\Html;
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <?= Html::csrfMetaTags() ?>
         <title><?= Html::encode($this->title) ?></title>
-        <!--<link rel="icon" type="image/x-icon" href="<?/*= $this->theme->favicon; */?>"/>-->
         <?php $this->head() ?></head><?php if($bodyClasses) : ?><body class="<?= $bodyClasses; ?>"><?php else : ?><body><?php endif; ?>
     <?php $this->beginBody() ?>
     <?= $this->render("@app/views/include/pre-loader"); ?>
