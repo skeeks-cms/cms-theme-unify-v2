@@ -28,3 +28,27 @@
 
     background-color: #fff
 }
+
+
+/* Вход для приложения в небольшом окне (layouts/main-compact). */
+.sx-compact-layout {
+    min-height: 100vh;
+    background: #fff;
+}
+.sx-auth-compact {
+    max-width: 26rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+.sx-auth-compact__title {
+    margin: 0 0 .5rem;
+    font-size: 1.7rem;
+}
+.sx-auth-compact__text {
+    margin: 0 0 1.5rem;
+}
+.sx-compact-layout .sx-legal-cookie {
+    position: static;
+    max-width: 23rem;
+    margin: 0 auto 1.5rem;
+}
