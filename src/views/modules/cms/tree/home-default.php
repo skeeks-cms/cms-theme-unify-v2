@@ -38,7 +38,7 @@ $widget::end();
     <div class="sx-section">
         <div class="container sx-content">
             <header class="g-mt-50">
-                <?= $model->description_full; ?>
+                <?= \Yii::$app->skeeks->trustedHtml($model->description_full); ?>
             </header>
         </div>
     </div>

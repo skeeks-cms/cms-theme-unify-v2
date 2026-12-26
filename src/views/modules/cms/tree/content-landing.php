@@ -40,7 +40,7 @@ CSS
                 <?php if($activeChild->description_short) : ?>
                     <div class="row sx-short-description">
                         <div class="col-12 col-sm-6">
-                            <?php echo $activeChild->description_short; ?>
+                            <?php echo \Yii::$app->skeeks->trustedHtml($activeChild->description_short); ?>
                         </div>
                     </div>
                 <?php endif; ?>
@@ -59,7 +59,7 @@ CSS
                             <?php if($activeChild->description_full) : ?>
                                 <div class="row sx-short-description">
                                     <div class="col-12">
-                                        <?php echo $activeChild->description_full; ?>
+                                        <?php echo \Yii::$app->skeeks->trustedHtml($activeChild->description_full); ?>
                                     </div>
                                 </div>
                             <?php endif; ?>

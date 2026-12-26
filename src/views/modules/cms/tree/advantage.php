@@ -25,7 +25,7 @@
                             ]) ?>
                         </div>
                         <h1 class="g-color-white g-font-weight-600 g-mb-30"><?= $model->seoName; ?></h1>
-                        <div class="lead g-color-white-opacity-0_8 sx-head-short-description"><?= $model->description_short; ?></div>
+                        <div class="lead g-color-white-opacity-0_8 sx-head-short-description"><?= \Yii::$app->skeeks->trustedHtml($model->description_short); ?></div>
                     </div>
                 </div>
             </div>
@@ -55,7 +55,7 @@
                                 ]); ?>
                             <? endif; ?>
                             <div class="sx-content">
-                                <?= $model->description_short; ?>
+                                <?= \Yii::$app->skeeks->trustedHtml($model->description_short); ?>
                             </div>
                             <?
                             $contentFaq = \skeeks\cms\models\CmsContent::find()->where(['code' => 'advantage'])->one();
@@ -70,7 +70,7 @@
                             ]); ?>
 
                             <div class="g-color-gray-dark-v1 g-font-size-16 sx-content">
-                                <?= $model->description_full; ?>
+                                <?= \Yii::$app->skeeks->trustedHtml($model->description_full); ?>
                             </div>
 
 

@@ -441,11 +441,11 @@ JS
                                 <? endif; ?>
                                 <!--<img src="<? /*= \skeeks\cms\helpers\Image::getCapSrc(); */ ?>" title="<? /*= $model->name; */ ?>" alt="<? /*= $model->name; */ ?>" class="img-responsive" />-->
                                 <? if (!$this->theme->is_image_body_begin) : ?>
-                                    <?= $model->description_short; ?>
+                                    <?= \Yii::$app->skeeks->trustedHtml($model->description_short); ?>
                                 <? endif; ?>
                                 <div class="sx-article-with-toc">
                                     <div id="<?= $articleBodyId; ?>" class="sx-article-body" itemprop="articleBody">
-                                        <?= $model->description_full; ?>
+                                        <?= \Yii::$app->skeeks->trustedHtml($model->description_full); ?>
 
                                         <?php if ($model->cmsFaqs) : ?>
                                             <?php echo $this->render('@app/views/include/faq', [

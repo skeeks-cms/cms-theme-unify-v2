@@ -6,4 +6,4 @@
  * @var $model \skeeks\cms\models\CmsTree
  */
 ?>
-<?= $model->description_full; ?>
+<?= \Yii::$app->skeeks->trustedHtml($model->description_full); ?>

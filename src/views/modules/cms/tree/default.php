@@ -33,7 +33,7 @@
                             <? endif; ?>
 
                             <div class="sx-content sx-content-text">
-                                <?= $model->description_full; ?>
+                                <?= \Yii::$app->skeeks->trustedHtml($model->description_full); ?>
                             </div>
 
                             <?

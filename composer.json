@@ -35,6 +35,9 @@
 
         "bower-asset/vanilla-lazyload": "^17.5 || dev-master"
 	},
+    "conflict": {
+        "skeeks/cms": "<6.4.9.108"
+    },
     "autoload": {
         "psr-4": {
             "skeeks\\cms\\themes\\unify\\": "src/"

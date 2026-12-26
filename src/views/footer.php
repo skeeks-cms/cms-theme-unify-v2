@@ -8,7 +8,7 @@
 /* @var $this yii\web\View */
 ?>
 <? if ($this->theme->footer === 'custom') : ?>
-    <?= $this->theme->footer_custom_html; ?>
+    <?= \Yii::$app->skeeks->trustedHtml($this->theme->footer_custom_html); ?>
 <? else : ?>
     <?= $this->render('@app/views/footers/footer-' . $this->theme->footer); ?>
 <? endif; ?>

@@ -9,7 +9,7 @@
 ?>
 
 <? if ($this->theme->header === 'custom') : ?>
-    <?= $this->theme->header_custom_html; ?>
+    <?= \Yii::$app->skeeks->trustedHtml($this->theme->header_custom_html); ?>
 <? elseif (\Yii::$app->mobileDetect->isMobile) : ?>
     <?= $this->render('@app/views/headers/header-mobile'); ?>
 <? else : ?>
