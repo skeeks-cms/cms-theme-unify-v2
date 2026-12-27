@@ -28,6 +28,15 @@ How to use
 How to use for SkeekS CMS
 ----------
 
+Header and footer
+----------
+
+`src/views/header.php` and `src/views/footer.php` first ask the core for a header or a footer brought by a package (`Yii::$app->skeeks->siteArea('header')`,
+templates of the site of `skeeks/cms-site-blocks`) and only then look at the settings of the theme, `custom` included. No package, no template or an older core — the output is
+the same as before, byte for byte. A project with its own `header.php` keeps it until the file asks the same way.
+
+Test: `php -d short_open_tag=1 tests/site-area.php`.
+
 Links
 ----------
 * [Github](https://github.com/skeeks-cms/cms-theme-unify-v2)

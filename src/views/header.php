@@ -6,6 +6,13 @@
  * @author Semenov Alexander <semenov@skeeks.com>
  */
 /* @var $this yii\web\View */
+
+//Шапка от пакета (шаблон сайта) главнее настроек темы; со старым ядром и без пакета вывод прежний
+$area = method_exists(\Yii::$app->skeeks, 'siteArea') ? \Yii::$app->skeeks->siteArea('header') : null;
+if ($area !== null) {
+    echo $area;
+    return;
+}
 ?>
 
 <? if ($this->theme->header === 'custom') : ?>
