@@ -1042,6 +1042,18 @@ HTML,
             }
         }*/
     }
+    /** @var bool protected: публичное свойство вошло бы в имя файла стилей */
+    protected $_inlineTemplateCss = false;
+
+    /**
+     * Стили темы — текстом в страницу, а не файлом в общей папке: просмотр с черновиками настроек не должен оставлять следов.
+     * Вызывается до показа страницы (`skeeks/cms-site-blocks`).
+     */
+    public function inlineTemplateCss(): void
+    {
+        $this->_inlineTemplateCss = true;
+    }
+
     /**
      *
      */
@@ -1231,7 +1243,7 @@ CSS;
         $newFile = \Yii::getAlias("@webroot/assets/unify/unify-default-template-".$cache.".css");
         $newFilePublic = \Yii::getAlias("@web/assets/unify/unify-default-template-".$cache.".css");
 
-        if (!file_exists($newFile)) {
+        if (!$this->_inlineTemplateCss && !file_exists($newFile)) {
             FileHelper::createDirectory($newDir);
 
             $fp = fopen($newFile, 'w+');
@@ -1254,6 +1266,11 @@ CSS;
             $this->mobile_logo = $this->logo;
         }
 
+        if ($this->_inlineTemplateCss) {
+            // До css_code: свои стили сайта по-прежнему последние.
+            \Yii::$app->view->registerCss($content, [], 'unify-default-template');
+        }
+
         \Yii::$app->view->on(View::EVENT_BEGIN_PAGE, function () use ($newFilePublic) {
             if (\Yii::$app->request->isPjax) {
                 return false;
@@ -1261,6 +1278,10 @@ CSS;
 
             if ($this->font_css) {
                 \Yii::$app->view->registerCssFile($this->font_css);
+            }
+
+            if ($this->_inlineTemplateCss) {
+                return;
             }
 
             \Yii::$app->view->registerCssFile($newFilePublic, [
