@@ -21,7 +21,7 @@
         </div>
         <!-- End Parallax Image -->
     </section>
-<? elseif ($addresses = \Yii::$app->skeeks->site->cmsSiteAddresses) : ?>
+<? elseif ($addresses = array_filter(\Yii::$app->skeeks->site->cmsSiteAddresses, fn ($address) => $address->latitude && $address->longitude)) : ?>
 
     <section class="clearfix g-brd-bottom">
 
