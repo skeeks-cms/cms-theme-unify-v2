@@ -8,8 +8,9 @@
 ?>
 
 <?
+$callbackTitle = trim((string) ($this->theme->callback_title ?? ''));
 $modal = \yii\bootstrap\Modal::begin([
-    'header'       => \Yii::t('app', 'Заказ звонка'),
+    'header'       => $callbackTitle === '' ? \Yii::t('app', 'Заказ звонка') : \yii\helpers\Html::encode($callbackTitle),
     'id'           => 'sx-callback',
     'toggleButton' => false,
     'size'         => \yii\bootstrap\Modal::SIZE_DEFAULT,

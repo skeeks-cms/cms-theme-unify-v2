@@ -605,6 +605,7 @@ HTML,
                     'class'  => FieldSet::class,
                     'name'   => 'Дополнительно',
                     'fields' => [
+                        'callback_title',
                         'isShowBottomBlock' => [
                             'class' => BoolField::class,
                         ],
@@ -736,6 +737,7 @@ HTML,
                 ],*/
             ],
             'attributeHints'  => array_merge([
+                'callback_title'             => 'Окно открывает кнопка «Заказать звонок». Пусто — «Заказ звонка». Если у сайта своё окно заявки в файлах проекта, настройка на него не действует.',
                 'pagination_trigger_offset'  => '0 - автоподгрузка отключена, >0 количество страниц для автоподгрузки (например 1000)',
                 'upa_layout'                 => 'В дизайне сайта — кабинет покупателя открывается с шапкой, меню и подвалом сайта. Отдельный кабинет — в собственном оформлении, как раздел управления.',
                 'base_radius'  => 'Базовая настройка скругления углов у кнопок и различных блоков',
@@ -839,6 +841,7 @@ HTML,
                 'upa_container' => "Личный кабинет",
                 'upa_layout'    => "Оформление личного кабинета",
 
+                'callback_title'    => "Заголовок окна заявки",
                 'isShowBottomBlock' => "Показывать блок с телефоном и email на всех страницах?",
 
                 'is_show_loader'                  => "Показывать индикатор загрузки перед загрузкой страницы?",
@@ -866,6 +869,7 @@ HTML,
                 'sx_container_width'        => "Максимальная ширина контейнера",
             ],
             'rules'           => [
+                [['callback_title'], 'string', 'max' => 100],
                 [
                     [
                         'logo',
@@ -1246,7 +1250,8 @@ CSS;
         $content = str_replace("{css_content}", $css_content, $content);
 
 
-        $cache = md5(serialize(ArrayHelper::toArray($this)))."-v23";
+        //Заголовок окна заявки на стили не влияет: имя файла у сайтов остаётся прежним
+        $cache = md5(serialize(array_diff_key(ArrayHelper::toArray($this), ['callback_title' => 1])))."-v23";
 
         $newDir = \Yii::getAlias("@webroot/assets/unify");
         $newFile = \Yii::getAlias("@webroot/assets/unify/unify-default-template-".$cache.".css");
@@ -1616,6 +1621,11 @@ CSS;
      * @var string
      */
     public $title = 'Название сайта';
+
+    /**
+     * @var string заголовок окна #sx-callback; пусто — «Заказ звонка»
+     */
+    public $callback_title = '';
 
     /**
      * @var string
