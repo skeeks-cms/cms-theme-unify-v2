@@ -152,6 +152,15 @@ sx.updateCustomThemePart = function (attribute) {
 JS
         );
 
+        // Чьи шапка и подвал сейчас: пакет выводит свои вместо выбранных здесь. Со старым ядром и без пакета строки нет
+        $areaHints = [];
+        foreach (['header' => '', 'footer' => 'Нижняя часть сайта. '] as $area => $hint) {
+            $notes = method_exists(\Yii::$app->skeeks, 'siteAreaNotes') ? \Yii::$app->skeeks->siteAreaNotes($area) : [];
+            if ($notes) {
+                $areaHints[$area] = $hint.\yii\helpers\Html::encode(implode(' ', $notes));
+            }
+        }
+
         return [
             'fields'          => [
 
@@ -726,7 +735,7 @@ HTML,
                     ],
                 ],*/
             ],
-            'attributeHints'  => [
+            'attributeHints'  => array_merge([
                 'pagination_trigger_offset'  => '0 - автоподгрузка отключена, >0 количество страниц для автоподгрузки (например 1000)',
                 'upa_layout'                 => 'В дизайне сайта — кабинет покупателя открывается с шапкой, меню и подвалом сайта. Отдельный кабинет — в собственном оформлении, как раздел управления.',
                 'base_radius'  => 'Базовая настройка скругления углов у кнопок и различных блоков',
@@ -766,7 +775,7 @@ HTML,
                 'second_theme_bg_color'   => 'Основной цвет фона второстепенных кнопок',
                 'second_theme_text_color' => 'Основной цвет текста второстепенных кнопок',
 
-            ],
+            ], $areaHints),
             'attributeLabels' => [
                 'base_radius'  => 'Скругление углов',
                 'base_padding' => 'Базовые отступы',

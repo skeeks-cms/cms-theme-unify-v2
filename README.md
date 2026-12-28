@@ -35,6 +35,9 @@ Header and footer
 templates of the site of `skeeks/cms-site-blocks`) and only then look at the settings of the theme, `custom` included. No package, no template or an older core — the output is
 the same as before, byte for byte. A project with its own `header.php` keeps it until the file asks the same way.
 
+Next to the choice of the header and the footer the settings say whose they are now, when a package has something to say (`Yii::$app->skeeks->siteAreaNotes('header')`).
+The default of `UnifyTheme::$logo` is the logo of SkeekS: `skeeks/cms-site-blocks` takes it for «not set». Change the default only together with `SiteLogos::STANDARD` there.
+
 Test: `php -d short_open_tag=1 tests/site-area.php`.
 
 Links
