@@ -48,6 +48,8 @@
                 <!-- Footer Content -->
                 <? if (\Yii::$app->mobileDetect->isDesktop) : ?>
 
+<?php // Без отступа: он попал бы в страницу. ?>
+<?= \skeeks\cms\themes\unify\widgets\FooterMenus::html($this, 2, function () { ?>
                     <?= \skeeks\cms\cmsWidgets\treeMenu\TreeMenuCmsWidget::widget([
                         'namespace'       => 'menu-footer-2',
                         'viewFile'        => '@app/views/widgets/TreeMenuCmsWidget/menu-footer',
@@ -64,6 +66,7 @@
                         'enabledRunCache' => 'Y',
                         'limit'           => 6,
                     ]); ?>
+<? }); ?>
                 <? endif; ?>
 
 
